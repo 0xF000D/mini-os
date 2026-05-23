@@ -1,0 +1,3 @@
+- `#![no_main]` tells the rust compiler that we dont want to use the normal entry point chain.
+- A typical Rust binary which links to std lib, execution starts in C runtime called `crt0` (C runtime 0) which sets up the environment for C application. The C runtime then invokes the entry point of the Rust runtime, which is marked by the `start` language item. Rust only has a very minimal runtime which takes care of some small things. The runtime then finally calls the `main` function.
+- In our case, our freestanding rust binary does not have any access to C runtime and rust runtime. Implementing the `start` language item won't help because that still requires `crt0`. Instead, we have to overwrite the `crt0` entry point directly.
